@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="Oni app — entraînement, nutrition et progression personnelle.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/oni-192.png">
+  <link rel="apple-touch-icon" href="icons/oni-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Oni app</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">O</div><div><b>ONI APP</b><small>TRAIN · EAT · EVOLVE</small></div></div>
+    <button class="icon-btn" id="backupBtn" title="Sauvegarder / restaurer" aria-label="Sauvegarder">↥</button>
+  </header>
+
+  <main id="app">
+    <section class="view active" id="view-home">
+      <div class="eyebrow" id="todayLabel"></div>
+      <h1>Bienvenue<span class="red">.</span></h1>
+      <p class="muted">Chaque répétition compte. Chaque repas aussi.</p>
+      <div class="stats-grid">
+        <article class="panel stat"><span>POIDS ACTUEL</span><strong id="homeWeight">55 <small>kg</small></strong><em id="weightDelta">Objectif : 65 kg</em></article>
+        <article class="panel stat"><span>CALORIES</span><strong id="homeKcal">0 <small>kcal</small></strong><em id="homeKcalTarget">Objectif à définir</em></article>
+        <article class="panel stat"><span>PROTÉINES</span><strong id="homeProtein">0 <small>g</small></strong><em>Aujourd'hui</em></article>
+        <article class="panel stat"><span>SÉANCES</span><strong id="homeSessions">0 <small>/ 4</small></strong><em>Cette semaine</em></article>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><h2>Nutrition du jour</h2><button class="text-btn" data-go="nutrition">Voir</button></div>
+        <div id="homeMacros" class="macro-list"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h2>Prochaine séance</h2><button class="text-btn" data-go="training">Programme</button></div>
+        <div id="nextWorkout" class="next-workout"></div>
+      </article>
+      <article class="panel streak">
+        <div><span class="eyebrow">ONE MORE REP</span><h2>Ton défi continue<span class="red">.</span></h2><p class="muted">Enregistre tes pompes quotidiennes dans ton journal.</p></div>
+        <label class="field compact">Jour du défi<input id="repDay" type="number" min="1" value="202"></label>
+        <button class="btn btn-red" id="saveRep">Enregistrer</button>
+      </article>
+    </section>
+
+    <section class="view" id="view-training">
+      <div class="eyebrow">PROGRAMME & JOURNAL</div><h1>Training<span class="red">.</span></h1>
+      <div class="segmented" id="dayTabs"></div>
+      <article class="panel">
+        <div class="panel-head"><div><span class="eyebrow" id="workoutType">PROGRAMME</span><h2 id="dayTitle">Lundi · PUSH</h2></div><button class="text-btn" id="editWorkout">Modifier</button></div>
+        <div id="exerciseList"></div>
+        <button class="btn btn-red full" id="addExercise">+ Ajouter un exercice</button>
+        <button class="btn btn-outline full" id="finishWorkout">Terminer la séance</button>
+      </article>
+      <article class="panel">
+        <h2>Journal de séance</h2>
+        <p class="muted small">Les performances enregistrées apparaîtront ici et dans ton historique.</p>
+        <div id="trainingHistory" class="history-list"></div>
+      </article>
+    </section>
+
+    <section class="view" id="view-nutrition">
+      <div class="eyebrow">ALIMENTATION & MACROS</div><h1>Nutrition<span class="red">.</span></h1>
+      <article class="panel">
+        <div class="panel-head"><h2>Objectifs quotidiens</h2><button class="text-btn" id="editTargets">Modifier</button></div>
+        <div class="stats-grid nutrition-stats">
+          <div><span>CALORIES</span><strong id="nKcal">0</strong><small id="tKcal">/ 2800 kcal</small></div>
+          <div><span>PROTÉINES</span><strong id="nProtein">0 g</strong><small id="tProtein">/ 140 g</small></div>
+          <div><span>GLUCIDES</span><strong id="nCarbs">0 g</strong><small id="tCarbs">/ 350 g</small></div>
+          <div><span>LIPIDES</span><strong id="nFat">0 g</strong><small id="tFat">/ 80 g</small></div>
+        </div>
+        <div id="macroBars" class="macro-list"></div>
+      </article>
+      <article class="panel">
+        <h2>Ajouter un aliment</h2>
+        <div class="search-row"><input id="foodSearch" placeholder="Ex. riz basmati, yaourt, banane…" autocomplete="off"><button class="btn btn-red" id="searchFood">Chercher</button></div>
+        <div class="search-row barcode-row"><input id="barcodeInput" inputmode="numeric" placeholder="Code-barres (EAN)"><button class="btn btn-outline" id="lookupBarcode">Rechercher</button></div>
+        <p class="muted tiny">Recherche via Open Food Facts. Vérifie les informations et la portion avant validation.</p>
+        <div id="foodResults"></div>
+        <button class="btn btn-outline full" id="manualFood">+ Saisie manuelle</button>
+      </article>
+      <div id="mealSections"></div>
+    </section>
+
+    <section class="view" id="view-progress">
+      <div class="eyebrow">CORPS & ÉVOLUTION</div><h1>Progression<span class="red">.</span></h1>
+      <article class="panel">
+        <div class="panel-head"><h2>Poids</h2><button class="text-btn" id="addWeight">+ Ajouter</button></div>
+        <div class="weight-summary"><strong id="progressWeight">55 kg</strong><span class="muted">Objectif <b id="progressTarget">65 kg</b></span></div>
+        <div id="weightChart" class="chart"></div>
+        <div id="weightHistory" class="history-list"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><h2>Mensurations</h2><button class="text-btn" id="addMeasure">+ Ajouter</button></div>
+        <div id="measureList" class="measure-grid"></div>
+      </article>
+      <article class="panel">
+        <h2>Photos d'évolution</h2>
+        <label class="upload-btn">＋ Ajouter une photo<input type="file" id="photoInput" accept="image/*" hidden></label>
+        <div id="photoGrid" class="photo-grid"></div>
+        <p class="tiny muted">Les photos restent sur cet appareil. Pense à exporter une sauvegarde régulièrement.</p>
+      </article>
+    </section>
+
+    <section class="view" id="view-skills">
+      <div class="eyebrow">STREET WORKOUT</div><h1>Skills<span class="red">.</span></h1>
+      <p class="muted">Construis tes figures étape par étape.</p>
+      <div id="skillsList"></div>
+    </section>
+
+    <section class="view" id="view-history">
+      <div class="eyebrow">TOUTES TES DONNÉES</div><h1>Historique<span class="red">.</span></h1>
+      <article class="panel"><h2>Dernières séances</h2><div id="allTraining" class="history-list"></div></article>
+      <article class="panel"><h2>Derniers repas</h2><div id="allMeals" class="history-list"></div></article>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="eyebrow">PERSONNALISATION</div><h1>Paramètres<span class="red">.</span></h1>
+      <article class="panel">
+        <h2>Profil & objectifs</h2>
+        <div class="form-grid">
+          <label class="field">Poids actuel (kg)<input id="settingWeight" type="number" step=".1"></label>
+          <label class="field">Objectif poids (kg)<input id="settingTargetWeight" type="number" step=".1"></label>
+          <label class="field">Calories / jour<input id="settingKcal" type="number"></label>
+          <label class="field">Protéines (g)<input id="settingProtein" type="number"></label>
+          <label class="field">Glucides (g)<input id="settingCarbs" type="number"></label>
+          <label class="field">Lipides (g)<input id="settingFat" type="number"></label>
+        </div>
+        <button class="btn btn-red full" id="saveSettings">Enregistrer les objectifs</button>
+      </article>
+      <article class="panel">
+        <h2>Données & sauvegardes</h2>
+        <p class="muted small">Toutes tes données sont stockées dans le navigateur de cet appareil. Exporte régulièrement un fichier JSON pour ne rien perdre.</p>
+        <button class="btn btn-outline full" id="exportBtn">Exporter mes données</button>
+        <label class="upload-btn full">Importer une sauvegarde<input type="file" id="importInput" accept="application/json,.json" hidden></label>
+        <button class="btn btn-danger-outline full" id="resetBtn">Effacer toutes les données</button>
+      </article>
+      <article class="panel"><h2>À propos</h2><p class="muted small">Oni app · Version 1.0 · Application personnelle de suivi sportif.</p><p class="tiny muted">Les estimations nutritionnelles sont indicatives et ne remplacent pas un suivi professionnel. Les données restent privées sur cet appareil, sauf requêtes de recherche alimentaire envoyées à Open Food Facts.</p></article>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigation principale">
+    <button class="nav-item active" data-view="home"><span>⌂</span><small>Accueil</small></button>
+    <button class="nav-item" data-view="training"><span>✦</span><small>Sport</small></button>
+    <button class="nav-item" data-view="nutrition"><span>◉</span><small>Repas</small></button>
+    <button class="nav-item" data-view="progress"><span>↗</span><small>Stats</small></button>
+    <button class="nav-item" data-view="skills"><span>◇</span><small>Skills</small></button>
+  </nav>
+
+  <dialog id="modal"><form method="dialog" id="modalForm"><div class="modal-head"><h2 id="modalTitle">Modifier</h2><button class="icon-btn" value="cancel" aria-label="Fermer">×</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn btn-outline" value="cancel">Annuler</button><button class="btn btn-red" id="modalSave" value="default">Enregistrer</button></div></form></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
